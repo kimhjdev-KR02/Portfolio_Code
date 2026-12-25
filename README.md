@@ -6,7 +6,7 @@
 팀 프로젝트에서 **직접 작성한 C# 스크립트만** 골라 프로젝트별로 모아둔 저장소다.
 원본 저장소는 팀 작업물이라 통째로 공개하기 어렵고, 공개하더라도 어디까지가 내 코드인지 드러나지 않는다. 그래서 작성자가 확인되는 파일만 원본 폴더 구조를 유지한 채 옮겨 두었다. 선별 기준은 아래 [선별 기준](#선별-기준)에 적어 두었다.
 
-- GitHub · [github.com/G-ManYang](https://github.com/G-ManYang)
+- GitHub · [github.com/kimhjdev-KR02](https://github.com/kimhjdev-KR02)
 - 프로젝트별 상세 기술 문서 · [manyang02portfolio.notion.site](https://manyang02portfolio.notion.site/)
 
 ---
@@ -15,7 +15,7 @@
 
 | 폴더 | 게임 | 장르 | 규모 · 기간 | 담당 | 파일 |
 |---|---|---|---|---|---|
-| [`Twilight_and_Troupe_Scripts`](Twilight_and_Troupe_Scripts/README.md) | Twilight & Troupe | 2인 코옵 소울라이크 | 4인 · 2026.07~진행 중 | 전투 시스템 · 적 AI · 데이터 파이프라인 · 네트워크 동기화 | 93 |
+| [`Twilight_and_Troupe_Scripts`](Twilight_and_Troupe_Scripts/README.md) | Twilight & Troupe | 2인 코옵 소울라이크 | 4인 · 2026.07~10 | 전투 시스템 · 적 AI · 데이터 파이프라인 · 네트워크 동기화 | 93 |
 | [`Path_of_Puzzle_Scripts`](Path_of_Puzzle_Scripts/README.md) | Path of Puzzle | 룬 기반 로그라이크 턴제 RPG | 6인 · 3주 | 코어 게임 루프 (전투 · 턴 · 층 진행) | 49 |
 | [`Steal_Rogue_Scripts`](Steal_Rogue_Scripts/README.md) | Steal Rogue | 덱빌딩 로그라이크 턴제 RPG | 4인 · 기획~구글 플레이 출시 | 팀장 · 맵 시스템 · 세이브/로드 | 40 |
 | [`기록자의서재_Scripts`](기록자의서재_Scripts/README.md) | 기록자의 서재 | AI 활용 선택형 서사 (NHN NAN 2026 해커톤) | 3인 · 3주 | UI · 데이터 · AI 콘텐츠 파이프라인 | 4 |
