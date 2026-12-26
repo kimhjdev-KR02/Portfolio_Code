@@ -7,7 +7,7 @@
 **담당** · UI/데이터 · AI 콘텐츠 생성 툴 · 데이터 검증 시스템  
 **기술** · Unity 6000.3 / 2D · C# · Newtonsoft JSON · Claude API  
 
-원본 저장소 `workspace/Studio_ManYang/04.Clients/NHN_Hack_The-Keeper-s-Lantern` 에서 직접 작성한 C# 스크립트 **4개**를 폴더 구조 그대로 옮긴 것이다. 경로 기준은 `Assets/`.
+원본 저장소 `workspace/Studio_ManYang/04.Clients/NHN_Hack_The-Keeper-s-Lantern` 에서 본인이 작성을 맡은 C# 스크립트 **4개**를 폴더 구조 그대로 옮긴 것이다. 경로 기준은 `Assets/`.
 
 ## 맡아서 만든 것
 
@@ -65,4 +65,4 @@
 
 - 이 저장소는 **해커톤 사전과제 시점의 스냅샷**이다. 최종 제출본에서 17개 규칙(V-1~V-17)까지 늘어난 검증기와 Claude API를 붙인 콘텐츠 생성 툴(EventBlockGenerator)은 여기 들어 있지 않다.
 - 코드 주석에는 이전 제목인 **기록자의 등불**이 남아 있다.
-- 이 프로젝트는 작성자 주석 규칙이 없어, git 최초 생성 커밋(`git log --diff-filter=A`)의 작성자가 본인인 파일만 골랐다. 남혜림 님이 만든 `99.Tests/NHR/` 스크립트는 제외했다.
+- 이 프로젝트는 작성자 주석 규칙이 없어, git 최초 생성 커밋(`git log --diff-filter=A`)의 작성자가 본인인 파일만 골랐다. 팀원 B이 만든 `99.Tests/NHR/` 스크립트는 제외했다.

@@ -49,17 +49,17 @@ public class EnemyController : MonoBehaviour
     [Tooltip("마력탄 등 투사체 오브젝트 풀. 원거리 몬스터만 지정한다.")]
     [SerializeField] private WIP_MagicMissile_ObjectPool _missilePool;
 
-    // 수정자: 상후 [특수기1 이펙트 프리팹 필드를 / 패턴이 SerializeField를 못 써서 컨트롤러가 대신 들고 있어야 해서 / _missilePool 옆에 추가]
+    // 수정자: 팀원 A [특수기1 이펙트 프리팹 필드를 / 패턴이 SerializeField를 못 써서 컨트롤러가 대신 들고 있어야 해서 / _missilePool 옆에 추가]
     [Tooltip("특수기1(검 끌기)에 쓸 LightningTrailSpawner 프리팹. 이 공격이 없는 적은 비워둔다.")]
     [SerializeField] private GameObject _specialAttack1EffectPrefab;
-    // 수정자: 상후 [특수기2 이펙트 프리팹 필드를 / 특수기2가 번개 구체 난사로 바뀌며 스포너 프리팹 참조가 필요해져서 / 특수기1 필드 옆에 추가]
+    // 수정자: 팀원 A [특수기2 이펙트 프리팹 필드를 / 특수기2가 번개 구체 난사로 바뀌며 스포너 프리팹 참조가 필요해져서 / 특수기1 필드 옆에 추가]
     [Tooltip("특수기2(번개 구체 난사)에 쓸 LightningOrbVolley 프리팹. 이 공격이 없는 적은 비워둔다.")]
     [SerializeField] private GameObject _specialAttack2EffectPrefab;
-    // 수정자: 상후 [특수기3 이펙트 프리팹 필드를 / 번개 구체 난사가 특수기3 슬롯으로 옮겨가면서 / 특수기2 필드 옆에 추가]
+    // 수정자: 팀원 A [특수기3 이펙트 프리팹 필드를 / 번개 구체 난사가 특수기3 슬롯으로 옮겨가면서 / 특수기2 필드 옆에 추가]
     [Tooltip("특수기3이 생성할 이펙트/투사체 프리팹. 이 공격이 없거나 이펙트를 안 쓰는 적은 비워둔다.")]
     [SerializeField] private GameObject _specialAttack3EffectPrefab;
 
-    // 수정자: 상후 [특수기1 돌진 거리 필드를 / 목적지를 지정하려면 클립이 원래 몇 m 전진하는지 알아야 배율을 낼 수 있어서 / 특수기 프리팹 필드 옆에 추가]
+    // 수정자: 팀원 A [특수기1 돌진 거리 필드를 / 목적지를 지정하려면 클립이 원래 몇 m 전진하는지 알아야 배율을 낼 수 있어서 / 특수기 프리팹 필드 옆에 추가]
     [Tooltip("특수기1 클립의 루트모션에 박힌 전진 거리(m). 씬에서 한 번 돌진시켜 시작/끝 위치 차이를 재서 넣는다. " +
              "0이면 거리 보정을 하지 않고 클립 원본 그대로 움직인다(기존 동작).")]
     [SerializeField] private float _specialAttack1DashDistance = 0f;
@@ -70,11 +70,11 @@ public class EnemyController : MonoBehaviour
     [Tooltip("포이즈가 깨져 스태거에 걸린 후, 다시 행동하기까지의 회복 시간(초).")]
     [SerializeField] private float _staggerRecoveryTime = 1.5f;
 
-    // 수정자: 상후 [피격 시 공격 중단 옵션을 / 시전이 긴 특수기가 피격으로 모션만 끊기고 코루틴·발사 예약이 남아 패턴이 클립 길이만큼 멈추고 예약이 다음 공격에서 잘못 발동해서 / 적별로 켤 수 있는 스위치로 추가]
+    // 수정자: 팀원 A [피격 시 공격 중단 옵션을 / 시전이 긴 특수기가 피격으로 모션만 끊기고 코루틴·발사 예약이 남아 패턴이 클립 길이만큼 멈추고 예약이 다음 공격에서 잘못 발동해서 / 적별로 켤 수 있는 스위치로 추가]
     [Tooltip("피격 시 진행 중인 공격을 완전히 중단할지. 시전이 긴 공격을 가진 적만 켠다. " + "끄면 기존처럼 판정만 닫고 내부 상태는 유지한다.")]
     [SerializeField] private bool _cancelAttackOnHit;
 
-    // 수정자: 상후 [스태거 설정에 / 기상 스테이트가 없는 적(Crown·원거리 2종·곰)은 클립 길이를 읽어도 근거 없는 값이 나오므로 / 잠금 시간을 적별 인스펙터 값으로 분리]
+    // 수정자: 팀원 A [스태거 설정에 / 기상 스테이트가 없는 적(Crown·원거리 2종·곰)은 클립 길이를 읽어도 근거 없는 값이 나오므로 / 잠금 시간을 적별 인스펙터 값으로 분리]
     [Tooltip("스태거 해제 후 기상 모션이 재생되는 동안 이동을 막을 시간(초). 기상 모션이 없는 적은 0으로 둔다.")]
     [SerializeField] private float _staggerRecoveryLockTime = 0f;
 
@@ -200,7 +200,7 @@ public class EnemyController : MonoBehaviour
     private bool _isInCriticalReaction; // FrontCritical/BackCritical 리액션 재생 중. true인 동안 패턴 판단/이동을 멈춘다.
     private bool _isKnockedBack; // Hit 리액션의 넉백(루트모션) 재생 중 - true인 동안 패턴 판단/이동을 멈춘다 (_isInCriticalReaction과 동일한 이유).
     private Coroutine _hitReactionRoutine;
-    // 수정자: 상후 [행동 잠금 필드에 / 스태거 기상 모션 구간만 잠금이 없어 회복 중 이동이 겹치므로 / 넉백과 같은 방식의 플래그를 추가]
+    // 수정자: 팀원 A [행동 잠금 필드에 / 스태거 기상 모션 구간만 잠금이 없어 회복 중 이동이 겹치므로 / 넉백과 같은 방식의 플래그를 추가]
     private bool _isRecoveringFromStagger; // 스태거 기상 모션 재생 중 - true인 동안 패턴 판단/이동을 멈춘다.
     private Coroutine _staggerRecoveryRoutine;
 
@@ -236,21 +236,21 @@ public class EnemyController : MonoBehaviour
     /// <summary>현재 공격 모션(히트박스 활성 구간)이 진행 중인지. 패턴이 "이번 공격이 끝났는지"를 알아 다음 타/간격을 정하는 데 쓴다.</summary>
     public bool IsAttacking => _hitboxRoutine != null;
 
-    // 수정자: 상후 [돌진 진행 여부 노출을 / 패턴이 매 프레임 거는 정면 유지 회전이 비껴 잡은 돌진 방향을 지워 그대로 밀고 들어가서 / 돌진 중에는 회전을 걸지 않도록 판단할 수단으로 추가]
+    // 수정자: 팀원 A [돌진 진행 여부 노출을 / 패턴이 매 프레임 거는 정면 유지 회전이 비껴 잡은 돌진 방향을 지워 그대로 밀고 들어가서 / 돌진 중에는 회전을 걸지 않도록 판단할 수단으로 추가]
     /// <summary>목적지를 지정한 돌진이 진행 중인지. 이 동안에는 패턴이 회전을 걸지 않아야 방향이 유지된다.</summary>
     public bool IsDashing => _isDashing;
 
-    // 수정자: 상후 [돌진 사이클 거리 노출을 / 패턴이 같은 숫자를 상수로 베껴 들고 있어 한쪽만 고치면 사거리 계산이 조용히 어긋나서 / 프리팹 값을 그대로 읽도록 프로퍼티 추가]
+    // 수정자: 팀원 A [돌진 사이클 거리 노출을 / 패턴이 같은 숫자를 상수로 베껴 들고 있어 한쪽만 고치면 사거리 계산이 조용히 어긋나서 / 프리팹 값을 그대로 읽도록 프로퍼티 추가]
     /// <summary>돌진 클립 한 사이클이 미는 거리(m). 패턴이 사거리를 계산할 때 이 값을 쓴다.</summary>
     public float SpecialAttack1DashDistance => _specialAttack1DashDistance;
 
-    // 수정자: 상후 [특수기1 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / FirePoint·MissilePool 옆에 추가]
+    // 수정자: 팀원 A [특수기1 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / FirePoint·MissilePool 옆에 추가]
     public GameObject SpecialAttack1EffectPrefab => _specialAttack1EffectPrefab;
 
-    // 수정자: 상후 [특수기2 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / 특수기1 프로퍼티 옆에 추가]
+    // 수정자: 팀원 A [특수기2 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / 특수기1 프로퍼티 옆에 추가]
     public GameObject SpecialAttack2EffectPrefab => _specialAttack2EffectPrefab;
 
-    // 수정자: 상후 [특수기3 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / 특수기2 프로퍼티 옆에 추가]
+    // 수정자: 팀원 A [특수기3 프리팹 노출 프로퍼티를 / EnemyPatternFactory가 생성자 주입에 쓰려고 / 특수기2 프로퍼티 옆에 추가]
     public GameObject SpecialAttack3EffectPrefab => _specialAttack3EffectPrefab;
 
     // 원거리 몬스터가 투사체를 쏠 때 참조하는 발사 지점/오브젝트 풀. 근접 몬스터는 인스펙터에서 비워둔다.
@@ -624,7 +624,7 @@ public class EnemyController : MonoBehaviour
         _isInCriticalReaction = false;
         _isKnockedBack = false;
 
-        // 수정자: 상후 [풀 재사용 초기화에 / 잠금이 켜진 채로 반납되면 재스폰된 적이 영영 안 움직이므로 / 회복 플래그와 코루틴 참조도 함께 초기화]
+        // 수정자: 팀원 A [풀 재사용 초기화에 / 잠금이 켜진 채로 반납되면 재스폰된 적이 영영 안 움직이므로 / 회복 플래그와 코루틴 참조도 함께 초기화]
         _isRecoveringFromStagger = false;
         _staggerRecoveryRoutine = null;
 
@@ -781,12 +781,12 @@ public class EnemyController : MonoBehaviour
     /// <summary>후퇴 취소를 거치지 않는 실제 정지 지시.</summary>
     private void StopInternal()
     {
-        // 수정자: 상후 [정지 지시 진입부에 / NavMesh 밖에서 isStopped·ResetPath를 만지면 에러 로그가 나므로 / isOnNavMesh 가드를 추가]
+        // 수정자: 팀원 A [정지 지시 진입부에 / NavMesh 밖에서 isStopped·ResetPath를 만지면 에러 로그가 나므로 / isOnNavMesh 가드를 추가]
         if (!_agent.isOnNavMesh) return;
 
         if (!_agent.isStopped) _agent.isStopped = true;
 
-        // 수정자: 상후 [정지 지시를 / isStopped만으로는 직전 속도가 acceleration으로 감속하며 그대로 미끄러지므로 / 경로와 잔여 속도까지 함께 비우도록]
+        // 수정자: 팀원 A [정지 지시를 / isStopped만으로는 직전 속도가 acceleration으로 감속하며 그대로 미끄러지므로 / 경로와 잔여 속도까지 함께 비우도록]
         if (_agent.hasPath) _agent.ResetPath();
         _agent.velocity = Vector3.zero;
     }
@@ -1216,7 +1216,7 @@ public class EnemyController : MonoBehaviour
     }
 
 
-    // 수정자: 상후 [목적지를 받는 특수기1 오버로드를 / 전뢰돌진이 플레이어를 지나쳐 뒤에 멈춰야 하는데 돌진 거리가 클립 루트모션에 박혀 있어 코드로 정할 수 없어서 / 루트모션 배율로 거리만 맞추는 버전으로 추가]
+    // 수정자: 팀원 A [목적지를 받는 특수기1 오버로드를 / 전뢰돌진이 플레이어를 지나쳐 뒤에 멈춰야 하는데 돌진 거리가 클립 루트모션에 박혀 있어 코드로 정할 수 없어서 / 루트모션 배율로 거리만 맞추는 버전으로 추가]
     /// <summary>
     /// 지정한 지점에 멈추도록 이동 거리를 맞춰 특수기 1을 실행한다.
     ///
@@ -1235,9 +1235,9 @@ public class EnemyController : MonoBehaviour
             float desiredDistance = EnemySensorUtility.HorizontalDistance(transform.position, destination);
             float rawCycles = desiredDistance / _specialAttack1DashDistance;
 
-            // 수정자: 상후 [거리를 배율로만 맞추던 것을 / 클립 한 사이클(2.2m)로는 돌진 사거리(6~9m)를 덮지 못하는데 배율만 키우면 발이 미끄러져서 / 사이클을 늘려 거리를 채우고 우수리만 배율로 맞추도록 변경]
+            // 수정자: 팀원 A [거리를 배율로만 맞추던 것을 / 클립 한 사이클(2.2m)로는 돌진 사거리(6~9m)를 덮지 못하는데 배율만 키우면 발이 미끄러져서 / 사이클을 늘려 거리를 채우고 우수리만 배율로 맞추도록 변경]
             // 배율 상한 안에서 가능한 한 적은 사이클을 쓴다 - 사이클이 늘수록 돌진이 길어지기 때문.
-            // 수정자: 상후 [사이클 수에 상한을 / 사거리 설정이 잘못되면 사이클이 무한정 늘어 몇 초짜리 돌진이 나올 수 있어서 / 상한 상수로 묶음]
+            // 수정자: 팀원 A [사이클 수에 상한을 / 사거리 설정이 잘못되면 사이클이 무한정 늘어 몇 초짜리 돌진이 나올 수 있어서 / 상한 상수로 묶음]
             _specialAttack1DashCycles = Mathf.Clamp(Mathf.CeilToInt(rawCycles / maxScale), 1, MaxDashCycles);
             float scale = Mathf.Clamp(rawCycles / _specialAttack1DashCycles, minScale, maxScale);
 
@@ -1246,7 +1246,7 @@ public class EnemyController : MonoBehaviour
             _actor.SetDashHold(_specialAttack1DashCycles > 1); // 한 사이클이면 홀드 없이 기존과 동일하게 흘려보낸다.
         }
 
-        // 수정자: 상후 [접근 제한 예외 지정을 / 목적지가 타깃 뒤라 접근 제한이 걸리면 타깃 앞에서 잘려 지나칠 수가 없어서 / 이번 공격 한 번만 제한을 건너뛰도록 플래그를 세움]
+        // 수정자: 팀원 A [접근 제한 예외 지정을 / 목적지가 타깃 뒤라 접근 제한이 걸리면 타깃 앞에서 잘려 지나칠 수가 없어서 / 이번 공격 한 번만 제한을 건너뛰도록 플래그를 세움]
         // 배율을 안 쓰는 경우(_specialAttack1DashDistance가 0)에도 목적지를 받은 이상 거리는 호출부 몫이라 똑같이 제외한다.
         _skipApproachLimitOnce = true;
         _isDashing = true; // 해제는 루트모션을 끄는 두 경로(코루틴 종료 / CancelAttack)가 책임진다.
@@ -1325,7 +1325,7 @@ public class EnemyController : MonoBehaviour
         return true;
     }
 
-    // 수정자: 상후 [특수기3 실행 메서드를 / 특수기 슬롯을 하나 늘리면서 / PerformSpecialAttack2와 동일한 형태로 추가]
+    // 수정자: 팀원 A [특수기3 실행 메서드를 / 특수기 슬롯을 하나 늘리면서 / PerformSpecialAttack2와 동일한 형태로 추가]
     /// <summary>특수기 3을 실행한다. PerformSpecialAttack2와 동일한 구조다.</summary>
     public bool PerformSpecialAttack3()
     {
@@ -1429,10 +1429,10 @@ public class EnemyController : MonoBehaviour
     private int _currentHitboxIndex = AllHitboxes;
     private bool _isCurrentAttackHeavy;
 
-    // 수정자: 상후 [목적지 지정 공격의 접근 제한 예외 플래그를 / 이번 공격이 "어디까지 갈지"를 호출부가 이미 정했는지는 컨트롤러만 알 수 있어서 / 다음 한 번의 공격에만 적용되는 플래그로 추가]
+    // 수정자: 팀원 A [목적지 지정 공격의 접근 제한 예외 플래그를 / 이번 공격이 "어디까지 갈지"를 호출부가 이미 정했는지는 컨트롤러만 알 수 있어서 / 다음 한 번의 공격에만 적용되는 플래그로 추가]
     private bool _skipApproachLimitOnce;
 
-    // 수정자: 상후 [돌진 사이클 수를 / 클립 한 바퀴로는 돌진 사거리를 못 덮어서 / 이번 공격에만 적용되는 값으로 추가]
+    // 수정자: 팀원 A [돌진 사이클 수를 / 클립 한 바퀴로는 돌진 사거리를 못 덮어서 / 이번 공격에만 적용되는 값으로 추가]
     private int _specialAttack1DashCycles = 1;
     private bool _isDashing;
     private const float DashHoldReleaseLead = 0.15f; // 마지막 사이클의 남은 비율 - 이 시점에 홀드를 푼다.
@@ -1477,7 +1477,7 @@ public class EnemyController : MonoBehaviour
         _currentHitboxIndex = hitboxIndex;
         _isCurrentAttackHeavy = isHeavyAttack;
 
-        // 수정자: 상후 [일회성 플래그 소비를 / 뒤쪽에서 읽으면 그 전에 CancelAttack으로 코루틴이 끊길 때 값이 남아 다음 공격에 새어나가서 / 첫 yield 이전에 로컬로 옮겨 담도록 앞당김]
+        // 수정자: 팀원 A [일회성 플래그 소비를 / 뒤쪽에서 읽으면 그 전에 CancelAttack으로 코루틴이 끊길 때 값이 남아 다음 공격에 새어나가서 / 첫 yield 이전에 로컬로 옮겨 담도록 앞당김]
         bool skipApproachLimit = _skipApproachLimitOnce;
         int dashCycles = _specialAttack1DashCycles;
         _skipApproachLimitOnce = false;
@@ -1485,7 +1485,7 @@ public class EnemyController : MonoBehaviour
 
         // 공격 클립의 전진량이 타깃까지의 실제 거리보다 크면 그대로 지나쳐 버린다. 접근 성분만 잘라내도록
         // 이번 공격의 대상과 최소 간격을 액터에 넘긴다. 해제는 SetRootMotion(false)가 함께 처리한다.
-        // 수정자: 상후 [제한을 거는 부분을 / 목적지를 지정한 돌진까지 타깃 앞에서 잘려서 / 예외 플래그가 서 있으면 제한 대신 해제를 부르도록 분기 추가]
+        // 수정자: 팀원 A [제한을 거는 부분을 / 목적지를 지정한 돌진까지 타깃 앞에서 잘려서 / 예외 플래그가 서 있으면 제한 대신 해제를 부르도록 분기 추가]
         if (skipApproachLimit)
         {
             _actor.ClearApproachLimit(); // 직전 공격의 제한이 남아 있을 수 있어 명시적으로 지운다.
@@ -1511,12 +1511,12 @@ public class EnemyController : MonoBehaviour
         // 히트박스와 트레일은 여기서 다루지 않는다. 판정 구간은 EnemyActor가 매 프레임 재생 위치를 보고
         // 판단해 OnHitBoxWindowOpened/Closed로 알려주며, 이 컨트롤러는 그 통지를 받아 켜고 끄기만 한다.
         // 이 코루틴은 공격 모션의 길이(다음 행동 타이밍)와 루트모션 수명만 책임진다.
-        // 수정자: 상후 [대기 시간을 / 돌진이 여러 사이클을 돌아야 거리가 차서 / 사이클 수만큼 기다리고 마지막 사이클이 끝나기 직전에 홀드를 풀도록 변경]
+        // 수정자: 팀원 A [대기 시간을 / 돌진이 여러 사이클을 돌아야 거리가 차서 / 사이클 수만큼 기다리고 마지막 사이클이 끝나기 직전에 홀드를 풀도록 변경]
         if (dashCycles > 1)
         {
             // 홀드는 마지막 사이클이 끝나기 "직전"에 풀어야 한다. 늦게 풀면 전환 조건(AttackBlendPhase > 0.9)을
             // 놓쳐서 한 사이클을 통째로 더 돌고 나간다.
-            // 수정자: 상후 [홀드 해제 시점 판단을 / 초로 세면 스테이트 전환을 기다린 시간만큼 사이클 위상이 밀려 마지막 사이클의 어디에서 풀릴지가 매번 달라지고, 전환 조건(AttackBlendPhase > 0.9)을 놓치면 한 바퀴를 더 돌아서 / 재생 위치를 직접 보고 판단하도록 변경]
+            // 수정자: 팀원 A [홀드 해제 시점 판단을 / 초로 세면 스테이트 전환을 기다린 시간만큼 사이클 위상이 밀려 마지막 사이클의 어디에서 풀릴지가 매번 달라지고, 전환 조건(AttackBlendPhase > 0.9)을 놓치면 한 바퀴를 더 돌아서 / 재생 위치를 직접 보고 판단하도록 변경]
             float releaseAt = dashCycles - DashHoldReleaseLead;
             float dashTimeout = clipLength * (dashCycles + 1f); // 안전장치 - 스테이트가 바뀌어 재생 위치가 안 오르면 여기서 끊는다.
             float dashElapsed = 0f;
@@ -1561,7 +1561,7 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     private void HandleHitBoxWindowClosed()
     {
-        // 수정자: 상후 [잠금 해제를 / 한 구간만 지나면 풀려서 리액션 클립의 다음 구간이 다시 판정을 열어서 / 여기서 풀지 않고 다음 공격 시작(Co_RunHitBoxWindow)에서만 풀도록 제거]
+        // 수정자: 팀원 A [잠금 해제를 / 한 구간만 지나면 풀려서 리액션 클립의 다음 구간이 다시 판정을 열어서 / 여기서 풀지 않고 다음 공격 시작(Co_RunHitBoxWindow)에서만 풀도록 제거]
         CloseHitBoxes();
     }
 
@@ -1577,7 +1577,7 @@ public class EnemyController : MonoBehaviour
         _actor.CancelAttack();
         _actor.SetRootMotion(false); // 공격 중단 -> 루트모션 끄고 평상시 이동으로.
 
-        // 수정자: 상후 [판정 잠금을 / 취소 뒤 이어지는 스태거·사망 클립도 재생 위치만 보면 판정 구간에 걸려 쓰러진 채로 플레이어를 때려서 / 취소 시에도 잠그도록 추가]
+        // 수정자: 팀원 A [판정 잠금을 / 취소 뒤 이어지는 스태거·사망 클립도 재생 위치만 보면 판정 구간에 걸려 쓰러진 채로 플레이어를 때려서 / 취소 시에도 잠그도록 추가]
         _isHitBoxWindowInterrupted = true;
         _isDashing = false;          // 돌진이 끊겼으니 패턴의 정면 유지 회전을 다시 허용한다.
 
@@ -1624,7 +1624,7 @@ public class EnemyController : MonoBehaviour
     /// </summary>
     private void InterruptHitBoxWindow()
     {
-        // 수정자: 상후 [판정 구간 밖이면 그냥 나가던 것을 / 그 경우 잠금이 안 걸려서, 이어 재생되는 Hit 클립이 재생 25~60% 지점에서 판정을 열어 리액션 중에 플레이어를 때려서 / 구간 여부와 무관하게 잠그도록 조기 반환 제거]
+        // 수정자: 팀원 A [판정 구간 밖이면 그냥 나가던 것을 / 그 경우 잠금이 안 걸려서, 이어 재생되는 Hit 클립이 재생 25~60% 지점에서 판정을 열어 리액션 중에 플레이어를 때려서 / 구간 여부와 무관하게 잠그도록 조기 반환 제거]
         // 판정 구간 감지는 스테이트를 가리지 않고 재생 위치만 보므로, 공격이 아닌 클립도 그대로 구간에 걸린다.
         _isHitBoxWindowInterrupted = true;
         CloseHitBoxes();
@@ -1698,7 +1698,7 @@ public class EnemyController : MonoBehaviour
                 break;
 
             case EnemyState.Stagger:
-                // 수정자: 상후 [스태거 재진입부에 / 회복 잠금이 남아 있으면 Update가 TickStaggerRecovery보다 먼저 return해 회복 타이머가 멈추므로 / 진입 시 잠금을 먼저 걷어내도록]
+                // 수정자: 팀원 A [스태거 재진입부에 / 회복 잠금이 남아 있으면 Update가 TickStaggerRecovery보다 먼저 return해 회복 타이머가 멈추므로 / 진입 시 잠금을 먼저 걷어내도록]
                 if (_staggerRecoveryRoutine != null)
                 {
                     StopCoroutine(_staggerRecoveryRoutine);
@@ -1736,7 +1736,7 @@ public class EnemyController : MonoBehaviour
                 else if (_isFrontExecutionDeath) _actor.PlayExecutionDeathFront();
                 else _actor.PlayDead();
 
-                // 수정자: 상후 [남은 Hit/AttackCancel 트리거 정리를 / 즉사 타격은 OnDamaged(-> Hit)가 OnDied(-> Dead)보다 먼저 와서 Hit이 소비되지 않은 채 남고, 다음 프레임에 AnyState가 그 Hit을 다시 평가해 Dead 밖(Locomotion)으로 끌어내서 / Stagger 케이스와 동일하게 사망 트리거를 세운 뒤 호출]
+                // 수정자: 팀원 A [남은 Hit/AttackCancel 트리거 정리를 / 즉사 타격은 OnDamaged(-> Hit)가 OnDied(-> Dead)보다 먼저 와서 Hit이 소비되지 않은 채 남고, 다음 프레임에 AnyState가 그 Hit을 다시 평가해 Dead 밖(Locomotion)으로 끌어내서 / Stagger 케이스와 동일하게 사망 트리거를 세운 뒤 호출]
                 _actor.CancelPendingReactions();
 
                 _agent.enabled = false;      // Agent 비활성 -> 이후 루트모션 이동은 Transform에 직접 적용됨
@@ -1975,8 +1975,8 @@ public class EnemyController : MonoBehaviour
             _hitReactionRoutine = StartCoroutine(Co_HitKnockbackRoutine());
         }
 
-        // 수정자: 상후 [피격 시 공격 중단 처리를 / 모션은 Hit으로 넘어가는데 코루틴과 발사 예약이 남아 있어서 / 옵션이 켜진 적만 완전히 정리하도록 추가]
-        // 수정자: 상후 [이 블록을 넉백 판단 뒤로 이동 / 앞에 있으면 CancelAttack이 _hitboxRoutine을 비워 "공격 중엔 넉백 생략" 조건이 뒤집히고, 켜진 넉백이 IsBehaviorLocked로 패턴 Tick을 막아 중단 처리가 실행되지 못해서 / 순서만 교체]
+        // 수정자: 팀원 A [피격 시 공격 중단 처리를 / 모션은 Hit으로 넘어가는데 코루틴과 발사 예약이 남아 있어서 / 옵션이 켜진 적만 완전히 정리하도록 추가]
+        // 수정자: 팀원 A [이 블록을 넉백 판단 뒤로 이동 / 앞에 있으면 CancelAttack이 _hitboxRoutine을 비워 "공격 중엔 넉백 생략" 조건이 뒤집히고, 켜진 넉백이 IsBehaviorLocked로 패턴 Tick을 막아 중단 처리가 실행되지 못해서 / 순서만 교체]
         if (_cancelAttackOnHit && _hitboxRoutine != null)
         {
             CancelAttack();
@@ -2137,7 +2137,7 @@ public class EnemyController : MonoBehaviour
         // 어그로 자동 전환이 정한다. 컨트롤러가 소유한 상태라 ForceStateChange를 쓴다.
         ForceStateChange(EnemyState.Idle);
 
-        // 수정자: 상후 [스태거 해제 뒤를 / 어그로가 만땅이라 다음 프레임에 바로 Chase로 올라가 기상 모션 위에 이동이 겹치므로 / 클립 길이만큼 행동을 잠그는 코루틴을 추가]
+        // 수정자: 팀원 A [스태거 해제 뒤를 / 어그로가 만땅이라 다음 프레임에 바로 Chase로 올라가 기상 모션 위에 이동이 겹치므로 / 클립 길이만큼 행동을 잠그는 코루틴을 추가]
         if (_staggerRecoveryLockTime <= 0f) return; // 기상 모션이 없는 적은 잠글 구간 자체가 없다.
 
         if (_staggerRecoveryRoutine != null) StopCoroutine(_staggerRecoveryRoutine);

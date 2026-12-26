@@ -28,7 +28,7 @@ public class DataManager : MonoBehaviour
                 // 구버전 Unity(2021 초기 이하)에서 컴파일 에러가 나면 위 줄을 FindObjectOfType<DataManager>()로 교체.
             }
 
-            // 수정자: 상후 [씬에서 못 찾았을 때 새로 만드는 분기 추가 / 옵션 접근(GetOptionInfo)이 Managers 프리팹이 없는 로비 씬에서도 필요해져서 / DontDestroyOnLoad로 이후 씬까지 유지]
+            // 수정자: 팀원 A [씬에서 못 찾았을 때 새로 만드는 분기 추가 / 옵션 접근(GetOptionInfo)이 Managers 프리팹이 없는 로비 씬에서도 필요해져서 / DontDestroyOnLoad로 이후 씬까지 유지]
             if (_instance == null)
             {
                 GameObject go = new GameObject(nameof(DataManager));
@@ -41,12 +41,12 @@ public class DataManager : MonoBehaviour
 
     // Resources 기준 경로 (.json 확장자 제외). 컨버터 저장 시 파일명을 이와 맞춘다.
     private const string EnemyDataPath = "Data/EnemyData";
-    // 작성자 : 박해령
+    // 작성자 : 팀원 C
     private const string WeaponDataPath = "Data/WeaponData";
     private const string ItemDataPath = "Data/ItemData";
     private const string TalismanDataPath = "Data/TalismanData";
     private const string PlayerDataPath = "Data/PlayerData";
-    private const string LevelGrowthPath = "Data/LevelGrowth";  // 작성자: 남혜림  // LevelGrowth 파일 추가를 위해 추가 작성
+    private const string LevelGrowthPath = "Data/LevelGrowth";  // 작성자: 팀원 B  // LevelGrowth 파일 추가를 위해 추가 작성
 
     private Dictionary<int, EnemyData> _EnemysById;
     private Dictionary<string, EnemyData> _EnemysByName;
@@ -63,9 +63,9 @@ public class DataManager : MonoBehaviour
     private Dictionary<int, PlayerData> _PlayersById;
     private Dictionary<string, PlayerData> _PlayersByName;
 
-    private Dictionary<int, LevelGrowth> _LevelsById;  // 작성자: 남혜림
+    private Dictionary<int, LevelGrowth> _LevelsById;  // 작성자: 팀원 B
 
-    // 작성자: 상후 [필드 추가 / 옵션 데이터도 다른 데이터처럼 DataManager를 통해 접근하도록 통합]
+    // 작성자: 팀원 A [필드 추가 / 옵션 데이터도 다른 데이터처럼 DataManager를 통해 접근하도록 통합]
     private GameOptionsData _optionInfo;
 
     public bool IsLoaded { get; private set; }
@@ -74,7 +74,7 @@ public class DataManager : MonoBehaviour
     {
         if (_instance != null && _instance != this)
         {
-            // 수정자: 상후 [Destroy(gameObject) → Destroy(this) / 로비에서 먼저 만들어진 DataManager가 살아있는 채로 인게임 씬의 Managers 프리팹(DataManager+CombatManager 동일 오브젝트)이 로드되면, 오브젝트 전체를 지워 CombatManager까지 같이 사라지는 문제 / 중복된 이 컴포넌트만 제거하도록]
+            // 수정자: 팀원 A [Destroy(gameObject) → Destroy(this) / 로비에서 먼저 만들어진 DataManager가 살아있는 채로 인게임 씬의 Managers 프리팹(DataManager+CombatManager 동일 오브젝트)이 로드되면, 오브젝트 전체를 지워 CombatManager까지 같이 사라지는 문제 / 중복된 이 컴포넌트만 제거하도록]
             Destroy(this);
             return;
         }
@@ -99,8 +99,8 @@ public class DataManager : MonoBehaviour
         LoadItems();
         LoadTalismans();
         LoadPlayers();
-        LoadLevelGrowth();  // 작성자: 남혜림
-        LoadOptionInfo();  // 작성자: 상후 [다른 데이터처럼 EnsureLoaded에서 같이 로드하도록 추가]
+        LoadLevelGrowth();  // 작성자: 팀원 B
+        LoadOptionInfo();  // 작성자: 팀원 A [다른 데이터처럼 EnsureLoaded에서 같이 로드하도록 추가]
 
         IsLoaded = true;
     }
@@ -478,7 +478,7 @@ public class DataManager : MonoBehaviour
     #endregion
 
     #region LevelGrowth
-    // 작성자: 남혜림
+    // 작성자: 팀원 B
     private void LoadLevelGrowth()
     {
         _LevelsById = new Dictionary<int, LevelGrowth>();
@@ -536,7 +536,7 @@ public class DataManager : MonoBehaviour
     }
     #endregion
 
-    // 작성자: 상후 [영역 추가 / 옵션(볼륨/자동 락온 등) 접근을 다른 데이터 조회와 같은 방식(EnsureLoaded + DataManager.Instance.Get...)으로 통일하기 위해]
+    // 작성자: 팀원 A [영역 추가 / 옵션(볼륨/자동 락온 등) 접근을 다른 데이터 조회와 같은 방식(EnsureLoaded + DataManager.Instance.Get...)으로 통일하기 위해]
     #region OptionInfo
     /// <summary>
     /// 위 데이터들과 달리 Resources가 아니라 PlayerPrefs에서 로드한다 - 런타임에 값이 바뀌고 저장돼야 하기 때문.

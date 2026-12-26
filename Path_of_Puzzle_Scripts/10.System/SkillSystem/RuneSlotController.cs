@@ -133,7 +133,7 @@ public class RuneSlotController : MonoBehaviour
         _slotUIs[slotIndex].isActive = skill.RuneData.Skill == SkillType.Active;
         _slotSystem.Equip(slotIndex, skill);
 
-        _slotUIs[slotIndex].SetRuneImageColor(runeInfo.id, runeInfo.gradeItem.rarityType); // 우병헌 추가
+        _slotUIs[slotIndex].SetRuneImageColor(runeInfo.id, runeInfo.gradeItem.rarityType); // 팀원 D 추가
 
         Util.Log($"[테스트] 슬롯 {slotIndex}에 {runeInfo.name}({runeInfo.gradeItem.rarityType}) 장착");
 
@@ -147,7 +147,7 @@ public class RuneSlotController : MonoBehaviour
     {
         var runInfo = GameManager.Instance.dataManager.runInfo;
 
-        for (int i = 0; i < RuneSlotSystem.MAX_SLOTS; i++) // 우병헌 추가
+        for (int i = 0; i < RuneSlotSystem.MAX_SLOTS; i++) // 팀원 D 추가
             _slotUIs[i].SetRuneImageColor(0, "");
 
         if (runInfo?.equipRunes == null || runInfo.equipRunes.Count == 0)
@@ -175,7 +175,7 @@ public class RuneSlotController : MonoBehaviour
                 skill.RuneData.Skill == SkillType.Active;
 
             _slotSystem.Equip(slotIndex, skill);
-            _slotUIs[slotIndex].SetRuneImageColor(info.id, info.gradeItem.rarityType); // 우병헌 추가
+            _slotUIs[slotIndex].SetRuneImageColor(info.id, info.gradeItem.rarityType); // 팀원 D 추가
 
             GameManager.Instance.dataManager.SetRuneCollectionID(info.id);
         }
@@ -194,7 +194,7 @@ public class RuneSlotController : MonoBehaviour
             int runeId = _testRuneIds[i];
             if (runeId <= 0)
             {
-                _slotUIs[i].SetRuneImageColor(0, ""); // 우병헌 추가
+                _slotUIs[i].SetRuneImageColor(0, ""); // 팀원 D 추가
                 continue;
             }
             if (!dicRune.ContainsKey(runeId))
@@ -229,7 +229,7 @@ public class RuneSlotController : MonoBehaviour
             _slotUIs[i].isActive = skill.RuneData.Skill == SkillType.Active;
             _slotSystem.Equip(i, skill);
 
-            _slotUIs[i].SetRuneImageColor(runeId, grade.rarityType); // 우병헌 추가
+            _slotUIs[i].SetRuneImageColor(runeId, grade.rarityType); // 팀원 D 추가
 
             Util.Log($"[테스트] 슬롯 {i}에 {runeData.k_name}({_testRuneRarity}) 장착");
 

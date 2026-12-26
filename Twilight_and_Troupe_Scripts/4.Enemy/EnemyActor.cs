@@ -12,7 +12,7 @@ public enum EnemyAttackKind
     Heavy,
     Special1,
     Special2,
-    // 수정자: 상후 [EnemyAttackKind에 / 특수기 슬롯을 하나 늘리면서 / Special3을 맨 뒤에 추가 - 직렬화 값이 정수라 중간 삽입은 기존 바인딩을 밀어냄]
+    // 수정자: 팀원 A [EnemyAttackKind에 / 특수기 슬롯을 하나 늘리면서 / Special3을 맨 뒤에 추가 - 직렬화 값이 정수라 중간 삽입은 기존 바인딩을 밀어냄]
     Special3,
 }
 
@@ -64,7 +64,7 @@ public enum EnemyNetworkAction
 public class EnemyActor : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
-    // 수정자: 상후 [DashHold 파라미터 해시를 / 돌진이 여러 사이클 도는 동안 공격 스테이트를 붙잡아 둬야 해서 / 스태거 해시 옆에 추가]
+    // 수정자: 팀원 A [DashHold 파라미터 해시를 / 돌진이 여러 사이클 도는 동안 공격 스테이트를 붙잡아 둬야 해서 / 스태거 해시 옆에 추가]
     private static readonly int DashHoldHash = Animator.StringToHash("DashHold");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int AttackIndexHash = Animator.StringToHash("AttackIndex");
@@ -82,7 +82,7 @@ public class EnemyActor : MonoBehaviour
     private static readonly int SpecialAttack1Hash = Animator.StringToHash("SpecialAttack1");
     private static readonly int SpecialAttack2Hash = Animator.StringToHash("SpecialAttack2");
 
-    // 수정자: 상후 [특수기3 트리거 해시를 / 슬롯 추가로 새 Animator 파라미터가 생겨서 / SpecialAttack2Hash 밑에 추가]
+    // 수정자: 팀원 A [특수기3 트리거 해시를 / 슬롯 추가로 새 Animator 파라미터가 생겨서 / SpecialAttack2Hash 밑에 추가]
     private static readonly int SpecialAttack3Hash = Animator.StringToHash("SpecialAttack3");
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _agent;
@@ -102,12 +102,12 @@ public class EnemyActor : MonoBehaviour
     [Tooltip("판정이 닫히는 지점. Start보다 커야 한다. 이 뒤는 무기를 되돌리는 회수 동작이라 판정이 없어야 한다.")]
     [SerializeField, Range(0f, 1f)] private float _hitBoxWindowEnd = 0.6f;
 
-    // 작성자: 남혜림 // 원거리 조준점을 위해 추가
+    // 작성자: 팀원 B // 원거리 조준점을 위해 추가
     [Tooltip("원거리 조준과 락온이 노릴 지점, 리그의 가슴 본을 어사인")]
     [SerializeField] private Transform _aimPoint;
 
     /// <summary> 캐릭터를 조준할 때 노릴 지점. 어사인이 없으면 null </summary>
-    public Transform AimPoint => _aimPoint;  // 작성자: 남혜림  // 원거리 조준점을 위해 추가
+    public Transform AimPoint => _aimPoint;  // 작성자: 팀원 B  // 원거리 조준점을 위해 추가
 
     /// <summary>판정 구간의 최소 폭(클립 길이 대비 비율). 폭이 0이면 판정이 한 번도 안 열린다.</summary>
     private const float MinHitBoxWindowWidth = 0.05f;
@@ -118,7 +118,7 @@ public class EnemyActor : MonoBehaviour
     // 현재 루트모션으로 이동을 제어하는 중인지. 평상시 false(=Agent가 제어).
     private bool _useRootMotion;
 
-    // 수정자: 상후 [루트모션 배율 필드를 / 돌진기의 이동 거리가 클립에 통째로 박혀 있어 목적지를 코드로 정할 수 없어서 / 이동량에 곱할 배율로 추가]
+    // 수정자: 팀원 A [루트모션 배율 필드를 / 돌진기의 이동 거리가 클립에 통째로 박혀 있어 목적지를 코드로 정할 수 없어서 / 이동량에 곱할 배율로 추가]
     // 1이면 클립 원본 그대로라, 배율을 쓰지 않는 적은 기존 동작과 완전히 같아요.
     private float _rootMotionScale = 1f;
 
@@ -137,7 +137,7 @@ public class EnemyActor : MonoBehaviour
 
         _animator.applyRootMotion = false; // 시작은 루트모션 끔(평상시 이동은 Agent가 담당).
 
-        // 작성자: 남혜림 // 원거리 조준점 확인을 위해 추가
+        // 작성자: 팀원 B // 원거리 조준점 확인을 위해 추가
         if (_aimPoint == null)
         {
             Debug.LogError($"[{gameObject.name}] 조준점이 어사인되지 않았습니다. 원거리 공격이 발밑을 겨냥하게 됩니다. 확인바랍니다.", this);
@@ -234,7 +234,7 @@ public class EnemyActor : MonoBehaviour
     private bool _componentsCached;
     // 이 적의 애니메이터에 IsStaggered 파라미터가 있는지 (컨트롤러마다 달라 CacheStaggerSupport가 조사해 채운다).
     private bool _hasStaggerParameter;
-    // 수정자: 상후 [DashHold 보유 여부 캐시를 / 이 파라미터는 락사시아 컨트롤러에만 있어서 없는 적에게 SetBool을 부르면 경고가 쌓여서 / 스태거 캐시 옆에 추가]
+    // 수정자: 팀원 A [DashHold 보유 여부 캐시를 / 이 파라미터는 락사시아 컨트롤러에만 있어서 없는 적에게 SetBool을 부르면 경고가 쌓여서 / 스태거 캐시 옆에 추가]
     // 이 적의 애니메이터에 DashHold 파라미터가 있는지 (없으면 SetDashHold가 아무 일도 하지 않는다).
     private bool _hasDashHoldParameter;
 
@@ -272,7 +272,7 @@ public class EnemyActor : MonoBehaviour
     private void CacheStaggerSupport()
     {
         _hasStaggerParameter = false;
-        // 수정자: 상후 [DashHold 조사도 / 이 파라미터가 없는 적에게 SetBool을 부르면 경고가 쌓여서 / 같은 순회에서 함께 캐싱]
+        // 수정자: 팀원 A [DashHold 조사도 / 이 파라미터가 없는 적에게 SetBool을 부르면 경고가 쌓여서 / 같은 순회에서 함께 캐싱]
         _hasDashHoldParameter = false;
         if (_animator == null || _animator.runtimeAnimatorController == null) return;
 
@@ -294,7 +294,7 @@ public class EnemyActor : MonoBehaviour
 
         _useRootMotion = false;
 
-        // 수정자: 상후 [풀 재사용 초기화에 / 이 경로는 SetRootMotion을 거치지 않아 돌진 배율이 그대로 남고, 재스폰된 적의 모든 모션 이동이 왜곡돼서 / 배율 초기화를 추가]
+        // 수정자: 팀원 A [풀 재사용 초기화에 / 이 경로는 SetRootMotion을 거치지 않아 돌진 배율이 그대로 남고, 재스폰된 적의 모든 모션 이동이 왜곡돼서 / 배율 초기화를 추가]
         _rootMotionScale = 1f;
         ClearApproachLimit(); // 풀에서 꺼낸 개체가 이전 생의 타깃을 들고 있으면 첫 공격이 엉뚱한 지점에서 멈춘다.
 
@@ -319,18 +319,18 @@ public class EnemyActor : MonoBehaviour
         _useRootMotion = use;
         _animator.applyRootMotion = use;
 
-        // 수정자: 상후 [루트모션 해제 시 배율 초기화를 / 돌진에 쓴 배율이 남으면 다음 공격이나 사망 모션의 이동까지 같이 늘어나거나 줄어들어서 / 끄는 경로에만 추가]
+        // 수정자: 팀원 A [루트모션 해제 시 배율 초기화를 / 돌진에 쓴 배율이 남으면 다음 공격이나 사망 모션의 이동까지 같이 늘어나거나 줄어들어서 / 끄는 경로에만 추가]
         // 켤 때는 초기화하지 않아요 - SetRootMotionScale로 배율을 정한 뒤 공격을 시작하는 순서라, 여기서 되돌리면 그 값이 지워져요.
         if (!use)
         {
             _rootMotionScale = 1f;
             ClearApproachLimit(); // 접근 제한은 루트모션이 켜져 있는 동안에만 유효하다 - 여기서 함께 정리해 다음 모션에 새어나가지 않게 한다.
-            SetDashHold(false); // 수정자: 상후 [홀드 해제를 / 공격이 중단되면 코루틴이 죽어 홀드를 못 풀고 적이 계속 달려서 / 루트모션 종료 경로에 함께 추가]
+            SetDashHold(false); // 수정자: 팀원 A [홀드 해제를 / 공격이 중단되면 코루틴이 죽어 홀드를 못 풀고 적이 계속 달려서 / 루트모션 종료 경로에 함께 추가]
         }
 
         if (_agent != null && _agent.enabled)
         {
-            // 수정자: 상후 [루트모션 해제 시 Agent 정지를 푸는 부분을 / 스태거 진입의 StopMoving() 직후 CancelAttack()이 이 경로를 타면서 정지를 되돌려 버리므로 / 정지는 걸기만 하고 해제는 이동 지시(MoveTo)에만 맡기도록]
+            // 수정자: 팀원 A [루트모션 해제 시 Agent 정지를 푸는 부분을 / 스태거 진입의 StopMoving() 직후 CancelAttack()이 이 경로를 타면서 정지를 되돌려 버리므로 / 정지는 걸기만 하고 해제는 이동 지시(MoveTo)에만 맡기도록]
             if (use) _agent.isStopped = true;
             else _agent.ResetPath(); // 루트모션 구간에서 남은 경로만 정리하고, 정지 해제는 하지 않는다.
         }
@@ -338,7 +338,7 @@ public class EnemyActor : MonoBehaviour
 
 
 
-    // 수정자: 상후 [루트모션 배율 지정 메서드를 / 돌진기가 클립에 박힌 거리 대신 목표 지점까지 가야 해서 / SetRootMotion 옆에 추가]
+    // 수정자: 팀원 A [루트모션 배율 지정 메서드를 / 돌진기가 클립에 박힌 거리 대신 목표 지점까지 가야 해서 / SetRootMotion 옆에 추가]
     /// <summary>
     /// 루트모션 이동량에 곱할 배율을 정해요. 돌진기처럼 클립에 박힌 이동 거리를
     /// 상황에 맞게 늘리거나 줄여야 할 때 써요. 1이면 클립 원본 그대로예요.
@@ -352,7 +352,7 @@ public class EnemyActor : MonoBehaviour
         _rootMotionScale = scale;
     }
 
-    // 수정자: 상후 [돌진 홀드 토글을 / 여러 사이클을 도는 동안 공격 스테이트가 빠져나가지 않게 붙잡아야 해서 / 배율 설정 옆에 추가]
+    // 수정자: 팀원 A [돌진 홀드 토글을 / 여러 사이클을 도는 동안 공격 스테이트가 빠져나가지 않게 붙잡아야 해서 / 배율 설정 옆에 추가]
     /// <summary>
     /// 돌진이 목표 거리를 채울 때까지 공격 스테이트를 붙잡아 둬요.
     /// 파라미터가 없는 적(대부분)에서는 아무 일도 하지 않아요.
@@ -425,7 +425,7 @@ public class EnemyActor : MonoBehaviour
     {
         if (!_useRootMotion) return;
 
-        // 수정자: 상후 [이동량 계산을 / 돌진기가 지정한 지점에 멈추려면 클립에 박힌 이동 거리를 조절해야 해서 / 배율을 곱한 값을 쓰도록 변경. 배율 기본값이 1이라 쓰지 않는 적은 기존과 동일해요]
+        // 수정자: 팀원 A [이동량 계산을 / 돌진기가 지정한 지점에 멈추려면 클립에 박힌 이동 거리를 조절해야 해서 / 배율을 곱한 값을 쓰도록 변경. 배율 기본값이 1이라 쓰지 않는 적은 기존과 동일해요]
         // 배율을 먼저 곱한 뒤 접근 성분을 잘라낸다 - 순서가 반대면 이미 잘라낸 값에 배율이 다시 곱해져 대상을 지나쳐 버린다.
         Vector3 rootMotionDelta = ClampApproachToTarget(_animator.deltaPosition * _rootMotionScale);
 
@@ -521,7 +521,7 @@ public class EnemyActor : MonoBehaviour
         RaiseAttackStarted(EnemyAttackKind.Special2);
         RaiseAction(EnemyNetworkAction.SpecialAttack2Indexed, attackIndex);
     }
-    // 수정자: 상후 [특수기3 재생 메서드를 / 특수기 슬롯을 하나 늘리면서 / PlaySpecialAttack2와 동일한 형태로 추가]
+    // 수정자: 팀원 A [특수기3 재생 메서드를 / 특수기 슬롯을 하나 늘리면서 / PlaySpecialAttack2와 동일한 형태로 추가]
     /// <summary>특수기 3 모션을 재생한다.</summary>
     public void PlaySpecialAttack3()
     {
@@ -619,7 +619,7 @@ public class EnemyActor : MonoBehaviour
     }
 
 
-    // 수정자: 상후 [재생 위치 게터를 / 루프 스테이트를 몇 바퀴 돌았는지 초로 세면 전환 대기 시간만큼 위상이 밀려 매번 다른 지점에서 풀려서 / 클립 길이 게터 옆에 추가]
+    // 수정자: 팀원 A [재생 위치 게터를 / 루프 스테이트를 몇 바퀴 돌았는지 초로 세면 전환 대기 시간만큼 위상이 밀려 매번 다른 지점에서 풀려서 / 클립 길이 게터 옆에 추가]
     /// <summary>
     /// 현재 Base Layer 스테이트의 재생 위치를 반환해요. 1이 한 바퀴예요.
     /// 루프 스테이트는 감기지 않고 계속 커져서(1.0 -> 2.0 -> 3.0) 몇 바퀴째인지 그대로 읽을 수 있어요.

@@ -419,7 +419,7 @@ public class ExcelToJsonConverter : EditorWindow
 
         // 메인 클래스 — [Serializable] 제거 (JSON 역직렬화에 불필요)
         // sample 딕셔너리는 BuildJsonList에서 이미 공란 열이 제외된 상태
-        // 수정자: 상후 [클래스 생성부를 / 재변환 때마다 partial이 사라져 손으로 쓴 확장 파일(예: EnemyData.combat.cs)과 CS0260 충돌이 나서 / partial을 항상 붙여 출력하도록]
+        // 수정자: 팀원 A [클래스 생성부를 / 재변환 때마다 partial이 사라져 손으로 쓴 확장 파일(예: EnemyData.combat.cs)과 CS0260 충돌이 나서 / partial을 항상 붙여 출력하도록]
         sb.AppendLine($"public partial class {className}");
         sb.AppendLine("{");
 

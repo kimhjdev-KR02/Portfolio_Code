@@ -182,12 +182,12 @@ public class PlayerActor : MonoBehaviour
              "1이면 착지 모션이 끝나야 움직일 수 있고, 낮출수록 착지 후반 동작을 이동으로 캔슬하게 된다.")]
     [SerializeField, Range(0f, 1f)] private float _landRecoveryPoint = 0.7f;
 
-    // 작성자: 남혜림 // 원거리 조준점을 위해 추가
+    // 작성자: 팀원 B // 원거리 조준점을 위해 추가
     [Tooltip("원거리 조준과 락온이 노릴 지점, 리그의 가슴 본을 어사인")]
     [SerializeField] private Transform _aimPoint;
 
     /// <summary> 캐릭터를 조준할 때 노릴 지점. 어사인이 없으면 null </summary>
-    public Transform AimPoint => _aimPoint;  // 작성자: 남혜림  // 원거리 조준점을 위해 추가
+    public Transform AimPoint => _aimPoint;  // 작성자: 팀원 B  // 원거리 조준점을 위해 추가
 
     private bool _useRootMotion;
     private Vector3 _pendingRootMotion; // 아직 PlayerController가 소비하지 않은 루트모션 이동량 누적
@@ -229,7 +229,7 @@ public class PlayerActor : MonoBehaviour
             _animator.SetLayerWeight(_guardLayerIndex, 0f); // 평소엔 0 - 상반신은 Base Layer(로코모션/공격)가 그대로 보이게.
         }
 
-        // 작성자: 남혜림 // 원거리 조준점 확인을 위해 추가
+        // 작성자: 팀원 B // 원거리 조준점 확인을 위해 추가
         if (_aimPoint == null)
         {
             Debug.LogError($"[{gameObject.name}] 조준점이 어사인되지 않았습니다. 원거리 공격이 발밑을 겨냥하게 됩니다. 확인바랍니다.", this);

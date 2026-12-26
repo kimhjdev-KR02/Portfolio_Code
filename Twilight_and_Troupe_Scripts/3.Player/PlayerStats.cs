@@ -47,7 +47,7 @@ public class PlayerStats : ICombatStats
     public int Dexterity;
     public int Faith;
 
-    // 작성자 : 남혜림
+    // 작성자 : 팀원 B
     private float _baseMaxHP;
     private float _baseMaxFP;
     private float _baseMaxStamina;
@@ -95,7 +95,7 @@ public class PlayerStats : ICombatStats
     public float Poise = 20f;
     public float PoiseRecoveryTime;
 
-    public float PoisionResist;  // 작성자: 남혜림
+    public float PoisionResist;  // 작성자: 팀원 B
 
     #endregion
 
@@ -194,7 +194,7 @@ public class PlayerStats : ICombatStats
         MoveSpeed = data.moveSpeed;
         DodgeIFrame = data.dodgeIFrame;
 
-        // 작성자: 남혜림  // 스탯 성장 계산의 기준값을 넣기 위해 추가 작성
+        // 작성자: 팀원 B  // 스탯 성장 계산의 기준값을 넣기 위해 추가 작성
         _baseMentality = data.mentality;
         _baseEndurance = data.endurance;
         _baseStrength = data.strength;
@@ -238,7 +238,7 @@ public class PlayerStats : ICombatStats
     /// <summary>
     /// Player Level Stats 조정을 위해 추가로 작성하였습니다.
     /// ApplyFrom 이후에 호출해야 합니다. (시트 원본 위에 성장분을 얹는 구조)
-    /// 작성자: 남혜림
+    /// 작성자: 팀원 B
     /// </summary>
     /// <param name="playerStatsInfo">Player의 상태 값 정보들</param>
     /// <param name="growthFormulaData">Player의 5대 능력치 값들</param>
@@ -255,7 +255,7 @@ public class PlayerStats : ICombatStats
 
     /// <summary>
     /// 5대 능력치 값을 직접 받아서 상세 스탯 값을 계산해주는 메서드입니다.
-    /// 작성자: 남혜림
+    /// 작성자: 팀원 B
     /// </summary>
     /// <param name="mentality"></param>
     /// <param name="endurance"></param>

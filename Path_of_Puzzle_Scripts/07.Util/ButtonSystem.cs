@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 //작성자: 김형진
-// 2차 작성자 : 우병헌(기존 기능 유지(일정 촉박) + 사운드 매니저 통한 재생구조로 변경)
+// 2차 작성자 : 팀원 D(기존 기능 유지(일정 촉박) + 사운드 매니저 통한 재생구조로 변경)
 [RequireComponent(typeof(Button))]
 public class ButtonSystem : MonoBehaviour
 {

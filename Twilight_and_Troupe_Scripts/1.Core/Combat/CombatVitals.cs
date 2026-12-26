@@ -88,7 +88,7 @@ public class CombatVitals<TStats> : MonoBehaviour, IDamageable, IPoiseBreakable,
 
     /// <summary>
     /// 추가 이유: HP를 한 번에 MaxHP로 채우기 위해 추가 작성 (화톳불, 레벨업 시 필요)
-    /// 작성자: 남혜림
+    /// 작성자: 팀원 B
     /// </summary>
     public void FullyRestoreHP()
     {

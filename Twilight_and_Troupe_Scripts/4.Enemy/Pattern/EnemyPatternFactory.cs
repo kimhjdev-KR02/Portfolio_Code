@@ -21,11 +21,11 @@ public static class EnemyPatternFactory
         new Dictionary<string, Func<EnemyController, IEnemyPattern>>(StringComparer.OrdinalIgnoreCase)
         {
             { "melee_Base", ctrl => new EnemyPattern_BasicMelee() },
-            // 수정자: 상후 [Laxasia 키를 / Elete 오타를 Elite로 바로잡으면서 / 하드코딩 문자열 대신 패턴 클래스의 PATTERN_ID를 참조하도록]
-            // 수정자: 상후 [EnemyPattern_EliteLaxasia 생성자를 / 특수기2가 번개 구체 난사로 교체되며 스포너 프리팹이 하나 더 필요해져서 / SpecialAttack2EffectPrefab을 두 번째 인자로 추가]
-            // 수정자: 상후 [두 번째 인자를 / 번개 구체 난사가 특수기3 슬롯으로 옮겨가면서 / SpecialAttack3EffectPrefab으로 교체]
+            // 수정자: 팀원 A [Laxasia 키를 / Elete 오타를 Elite로 바로잡으면서 / 하드코딩 문자열 대신 패턴 클래스의 PATTERN_ID를 참조하도록]
+            // 수정자: 팀원 A [EnemyPattern_EliteLaxasia 생성자를 / 특수기2가 번개 구체 난사로 교체되며 스포너 프리팹이 하나 더 필요해져서 / SpecialAttack2EffectPrefab을 두 번째 인자로 추가]
+            // 수정자: 팀원 A [두 번째 인자를 / 번개 구체 난사가 특수기3 슬롯으로 옮겨가면서 / SpecialAttack3EffectPrefab으로 교체]
             { EnemyPattern_EliteLaxasia.PATTERN_ID, ctrl => new EnemyPattern_EliteLaxasia(ctrl.SpecialAttack1EffectPrefab, ctrl.SpecialAttack3EffectPrefab) },
-            // 수정자: 상후 [Crown 키를 / Elete 오타 수정과 함께 상수와 팩토리 키가 서로 달랐던 걸 바로잡으려고 / PATTERN_ID를 참조하도록]
+            // 수정자: 팀원 A [Crown 키를 / Elete 오타 수정과 함께 상수와 팩토리 키가 서로 달랐던 걸 바로잡으려고 / PATTERN_ID를 참조하도록]
             { EnemyPattern_EliteCrown.PATTERN_ID, ctrl => new EnemyPattern_EliteCrown() },
             { "TheGreatBear_Elete", ctrl => new EnemyPattern_GreatBear() },
             { "Wizard_Normal", ctrl => new WIP_NormalRangedMonster(ctrl.FirePoint, ctrl.MissilePool) },

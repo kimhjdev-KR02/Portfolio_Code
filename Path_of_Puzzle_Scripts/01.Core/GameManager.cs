@@ -77,7 +77,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void LoadGameOver() // dataManager.ClearRun(); 은 게임오버씬에서 로비로 돌아갈 때 부를 예정입니다(우병헌)
+    public void LoadGameOver() // dataManager.ClearRun(); 은 게임오버씬에서 로비로 돌아갈 때 부를 예정입니다(팀원 D)
     {
         gameSceneManager.LoadScene(SceneName.GameOver);
     }

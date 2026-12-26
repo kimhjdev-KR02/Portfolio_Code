@@ -59,7 +59,7 @@ public class FloorSystem : MonoBehaviour
         _specialReward.OnMoveNextFloor -= OrderFloor;
         _runeSlotSelect.OnMoveNextFloor -= OrderFloor;
         _gameOverState.OnRequestStartGameOver -= GameOverFloor;
-        _gameClearState.OnRequestStartGameClear += GameClearFloor;
+        _gameClearState.OnRequestStartGameClear -= GameClearFloor;
     }
     #endregion
 

@@ -60,7 +60,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private CameraRig _cameraRig;
     [SerializeField] private PlayerActor _playerActor;
     [SerializeField] private PlayerCombatVitals _combatVitals;
-    [SerializeField] private WeaponSkillDatabase _weaponSkillDatabase; // 작성자 : 박해령
+    [SerializeField] private WeaponSkillDatabase _weaponSkillDatabase; // 작성자 : 팀원 C
     [Tooltip("성배병 회복량 등 패시브 보정을 계산한다. 아직 어떤 플레이어 프리팹에도 부착돼 있지 않을 수 있다 - " +
              "비어 있으면 보정 없이 기본값을 그대로 쓴다.")]
     [SerializeField] private PlayerPassiveManager _passiveManager;
@@ -68,7 +68,7 @@ public class PlayerController : MonoBehaviour
     [Tooltip("공격 구간에만 켜지는 무기 트레일. 비우면 자식 계층에서 자동 탐색한다. 없어도 동작한다.")]
     [SerializeField] private XWeaponTrailController _weaponTrail;
     [SerializeField] private LockOnSystem _lockOnSystem;
-    [SerializeField] private WIP_Hope_Player _hopeDetector;  // 작성자: 남혜림
+    [SerializeField] private WIP_Hope_Player _hopeDetector;  // 작성자: 팀원 B
 
     // 판정 구간(_hitBoxWindowStart/End)은 PlayerActor가 들고 있다 - 구간 판단이 애니메이션 재생 위치에
     // 달려 있어, Animator를 소유한 쪽에서 매 프레임 직접 보는 것이 정확하기 때문이다.
@@ -381,7 +381,7 @@ public class PlayerController : MonoBehaviour
     // TODO: 미러 적용 시 이 목록의 소유권을 재검토할 것 - 권위 판정은 호스트에서만 돌아야 한다 (작성자 미정)
     private static readonly List<PlayerController> _activePlayers = new List<PlayerController>();
 
-    // 수정자: 상후 - 서버 쪽 다중 플레이어 판정(ZoneStreamManager 등)이 전체 플레이어 위치를 봐야 해서,
+    // 수정자: 팀원 A - 서버 쪽 다중 플레이어 판정(ZoneStreamManager 등)이 전체 플레이어 위치를 봐야 해서,
     // 리스트 자체는 그대로 보호한 채 읽기 전용으로만 열어준다.
     public static IReadOnlyList<PlayerController> ActivePlayers => _activePlayers;
 
@@ -1988,7 +1988,7 @@ public class PlayerController : MonoBehaviour
     {
         if (IsGroundActionBlocked() || _isHardLanding) return; // 약공/강공과 동일한 게이팅.
 
-        // 작성자 : 박해령
+        // 작성자 : 팀원 C
         if (_player == null || _player.EquippedWeapon == null) 
         {
             Util.LogWarning("[WeaponSkill] 장착 무기가 없습니다.");

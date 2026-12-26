@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 // 작성자 : 김형진
-// 2차 작성자 : 우병헌
+// 2차 작성자 : 팀원 D
 public class RuneSlotUI : MonoBehaviour
 {
     [SerializeField] private Image _iconImage; 

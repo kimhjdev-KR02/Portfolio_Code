@@ -39,7 +39,7 @@ public class CameraRig : MonoBehaviour
     [Tooltip("최대 세기(strength=1)로 흔들 때의 흔들림 폭(m). 카메라 로컬 기준 좌우/상하로 이 범위 안에서 튄다.")]
     [SerializeField] private float _shakeMagnitude = 0.25f;
 
-    // 수정자: 상후 [필드 추가 / Camera Speed 옵션(GameOptionsData)을 배율로 받아 수동 조작 회전 속도에 반영하기 위해 / 기본 1(옵션 미적용 시 지금 감도 그대로)]
+    // 수정자: 팀원 A [필드 추가 / Camera Speed 옵션(GameOptionsData)을 배율로 받아 수동 조작 회전 속도에 반영하기 위해 / 기본 1(옵션 미적용 시 지금 감도 그대로)]
     private float _speedMultiplier = 1f;
 
     private float _yaw;
@@ -182,7 +182,7 @@ public class CameraRig : MonoBehaviour
         // 입력이 없으면 (Vector2.zero) 각도를 그대로 유지 - 아무 것도 하지 않는다.
         if (_lookInput.sqrMagnitude < 0.0001f) return;
 
-        // 수정자: 상후 [수동 조작 속도에 _speedMultiplier 곱하기 / Camera Speed 옵션 반영 / 락온 자동 추적(_lockOnRotationSpeed)은 별개로 두고 이 두 줄에만 적용]
+        // 수정자: 팀원 A [수동 조작 속도에 _speedMultiplier 곱하기 / Camera Speed 옵션 반영 / 락온 자동 추적(_lockOnRotationSpeed)은 별개로 두고 이 두 줄에만 적용]
         _yaw += _lookInput.x * _yawSpeed * _speedMultiplier * Time.deltaTime;
         _pitch -= _lookInput.y * _pitchSpeed * _speedMultiplier * Time.deltaTime; // 위로 밀면 위를 보도록 반전
         _pitch = Mathf.Clamp(_pitch, _minPitch, _maxPitch);
@@ -197,7 +197,7 @@ public class CameraRig : MonoBehaviour
     {
         PlayShake(strength);
 
-        // TODO: 상후 - OnCameraShakeRequested는 "누구 때문에 흔들리는지" 정보가 없는 전역 이벤트라,
+        // TODO: 팀원 A - OnCameraShakeRequested는 "누구 때문에 흔들리는지" 정보가 없는 전역 이벤트라,
         // 코옵 파트너가 맞아도 내 카메라·컨트롤러가 같이 반응함. PlayerNetworkAuthority가 붙어도
         // 이 문제는 안 풀림(그건 원격 CameraRig를 끄는 것뿐이라 반대 방향은 그대로임).
         // Player2 테스트 전에 CombatManager 쪽에 발생 주체(플레이어 참조 등) 정보를 추가하는 별도 작업이 필요함
@@ -313,7 +313,7 @@ public class CameraRig : MonoBehaviour
     #endregion
 
 
-    // 수정자: 상후 [메서드 추가 / CameraSettingsPanel이 Camera Speed 옵션값을 배율로 넘겨주는 창구 / 필드를 직접 노출하지 않고 메서드로만 받음]
+    // 수정자: 팀원 A [메서드 추가 / CameraSettingsPanel이 Camera Speed 옵션값을 배율로 넘겨주는 창구 / 필드를 직접 노출하지 않고 메서드로만 받음]
     /// <summary>수동 조작 회전 속도(_yawSpeed/_pitchSpeed)에 곱할 배율을 설정한다. 락온 자동 추적 속도는 영향받지 않는다.</summary>
     public void SetSpeedMultiplier(float multiplier)
     {

@@ -16,7 +16,7 @@ using UnityEngine.InputSystem.LowLevel;
 /// Cursor.visible / lockState를 여기서만 쓰는 이유:
 /// 여러 곳이 각자 쓰면 마지막에 실행된 쪽이 이기는 경합이 된다. PlayerInputHandler도 직접 쓰지 않고
 /// SetPolicy로 의사만 전달한다. (GraphicSettingsPanel의 "Mouse Cursor Visibility" 옵션은
-/// 아직 직접 Cursor.visible을 쓰므로, 그쪽과는 겹칠 수 있다 - 상후님 파일이라 이번엔 두었다.)
+/// 아직 직접 Cursor.visible을 쓰므로, 그쪽과는 겹칠 수 있다 - 팀원 A 파일이라 이번엔 두었다.)
 /// </summary>
 public static class UICursor
 {

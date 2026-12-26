@@ -37,7 +37,7 @@ public static class EnemySensorUtility
     /// <summary>
     /// 조준, 발사 방향 계산에 쓸 좌표를 반환하는 메서드입니다.
     /// target.position(발밑)을 그대로 쓰지 않기 위해 작성하였습니다.
-    /// 작성자: 남혜림
+    /// 작성자: 팀원 B
     /// </summary>
     /// <param name="target">지정할 타겟</param>
     /// <param name="heightOffset">타겟의 높이값</param>

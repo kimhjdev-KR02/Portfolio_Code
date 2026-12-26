@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
     [SerializeField] private KinematicCharacterController _kcc;
     [Tooltip("장착 무기의 공격 수치를 주입할 히트박스. 비우면 자식 계층에서 자동 탐색한다.")]
     [SerializeField] private WeaponHitBox _weaponHitbox;
-    [SerializeField] private WIP_GrowthFormulaData _growthFormulaData;  // 작성자: 남혜림 // 능력치 -> 상세스탯 계수를 받기 위해 추가 작성
+    [SerializeField] private WIP_GrowthFormulaData _growthFormulaData;  // 작성자: 팀원 B // 능력치 -> 상세스탯 계수를 받기 위해 추가 작성
 
     [Tooltip("무기 id별 애니메이터 오버라이드 컨트롤러 목록. WeaponData 시트에는 클립 참조를 담을 수 없어(자동 생성 파일) " +
              "여기 별도로 등록한다. 매핑이 없는 무기 id는 베이스 컨트롤러를 그대로 쓴다.")]
@@ -78,9 +78,9 @@ public class Player : MonoBehaviour
     private Dictionary<int, WeaponAnimationSet> _animationSetsById;
     private PlayerActor _playerActor;
 
-    private static readonly List<Player> _activePlayers = new List<Player>();  // 작성자: 남혜림  // 씬에 존재하는 모든 플레이어들의 저장 시점에 상태를 모으기 위해 추가 작성
+    private static readonly List<Player> _activePlayers = new List<Player>();  // 작성자: 팀원 B  // 씬에 존재하는 모든 플레이어들의 저장 시점에 상태를 모으기 위해 추가 작성
 
-    public PlayerStatsInfo playerStatsInfo { get; private set; }  // 작성자: 남혜림  // 싱글턴 패턴을 사용하지 않고 참조하기 위해 추가 작성
+    public PlayerStatsInfo playerStatsInfo { get; private set; }  // 작성자: 팀원 B  // 싱글턴 패턴을 사용하지 않고 참조하기 위해 추가 작성
 
     // 작성자: 김형진  // InventoryInfo가 싱글턴이라 프로세스당 인벤토리가 하나뿐이었고, 그래서 플레이어별 인벤토리가 필요한 멀티플레이에서 성립하지 않았다.
     //                  playerStatsInfo와 같은 방식으로 Player가 인스턴스를 소유하도록 옮겼다.
@@ -93,7 +93,7 @@ public class Player : MonoBehaviour
     //                  플레이어마다 갈라지면 안 된다. 옵션과 같은 "전역 1개" 성격이라 DataManager가 들고 있는다
     //                  (DataManager.Instance.GetQuestDatabase()).
 
-    // 작성자: 남혜림  // 멀티플레이를 진행할 때 각 플레이어별로 따로 저장하기 위한 배열 주소를 구분하기 위해 추가 작성
+    // 작성자: 팀원 B  // 멀티플레이를 진행할 때 각 플레이어별로 따로 저장하기 위한 배열 주소를 구분하기 위해 추가 작성
     [Header("Save 파티 슬롯")]
     [Tooltip("GameSaveInfo.players 배열에서 해당 플레이어가 차지하는 자리 [ 0 = 1P, 1 = 2P ]")]
     [SerializeField] private int _partySlotIndex = 0;
@@ -110,9 +110,9 @@ public class Player : MonoBehaviour
     /// <summary>현재 적용된 플레이어 시트 id.</summary>
     public int PlayerId => _playerId;
 
-    public static IReadOnlyList<Player> ActivePlayers => _activePlayers;  // 작성자: 남혜림
+    public static IReadOnlyList<Player> ActivePlayers => _activePlayers;  // 작성자: 팀원 B
 
-    public int PartySlotIndex => _partySlotIndex;  // 작성자: 남혜림
+    public int PartySlotIndex => _partySlotIndex;  // 작성자: 팀원 B
 
     /// <summary>
     /// ApplyCharacter로 캐릭터가 확정될 때 발행한다 (인자는 확정된 시트 id).
@@ -150,7 +150,7 @@ public class Player : MonoBehaviour
         // Modifier: [playerStatsInfo 생성을 외형 생성보다 앞으로 옮김 / 외형 보류(_isVisualSuspended) 시 아래에서
         //            일찍 반환하는데, Start의 세이브 적용은 보류와 무관하게 돌아야 해서 playerStatsInfo가 그때도 있어야 한다 /
         //            외형과 의존 관계가 없는 초기화라 순서를 앞당겨도 기존 동작은 그대로다]
-        playerStatsInfo = new PlayerStatsInfo(this);  // 작성자: 남혜림  // PlayerStatsInfo에게 Player를 주입해 주기 위해 작성
+        playerStatsInfo = new PlayerStatsInfo(this);  // 작성자: 팀원 B  // PlayerStatsInfo에게 Player를 주입해 주기 위해 작성
 
         // 작성자: 김형진  // 원래 InventoryInfo가 자기 Awake에서 스스로 세이브를 읽었다. MonoBehaviour를 떼면서 그 시점을 여기로 옮긴 것이라 로드 타이밍은 이전과 같다.
         //                  Start가 아니라 Awake인 이유: Start의 세이브 적용 블록은 WIP_GameSaveManager가 없으면 일찍 반환하는데,
@@ -184,7 +184,7 @@ public class Player : MonoBehaviour
         //            무관하므로 조건 밖에 그대로 두어 기존 동작을 유지한다]
         if (!_isVisualSuspended || _visualInstance != null) Initialize(_playerId);
 
-        // 작성자: 남혜림
+        // 작성자: 팀원 B
         // Modifier: [WIP_GameSaveManager.Instance 경유 -> DataManager.Instance.CurrentSaveInfo 직접 조회 /
         //            현재 슬롯을 들고 있는 주체가 DataManager로 바뀌었다 /
         //            "매니저가 씬에 없다"는 분기가 함께 사라진다 - DataManager는 지연 생성이라 항상 응답하고,
@@ -211,14 +211,14 @@ public class Player : MonoBehaviour
 
 
     #region SaveOnAble
-    // 작성자: 남혜림
+    // 작성자: 팀원 B
     private void OnEnable()
     {
         _activePlayers.Add(this);
     }
 
 
-    // 작성자: 남혜림
+    // 작성자: 팀원 B
     private void OnDisable()
     {
         _activePlayers.Remove(this);
@@ -242,7 +242,7 @@ public class Player : MonoBehaviour
         PlayerData data = LoadPlayerData(playerId);
         if (data == null) return;
 
-        // 작성자: 남혜림 // 플레이어의 상태 값을 받아오기 위해 추가 작성함
+        // 작성자: 팀원 B // 플레이어의 상태 값을 받아오기 위해 추가 작성함
         if (playerStatsInfo != null)
         {
             playerStatsInfo.OnStatsChanged += HandleLevelStateChanged;
@@ -286,7 +286,7 @@ public class Player : MonoBehaviour
     }
 
 
-    // 작성자: 남혜림 // Player Level State 값을 변경해 적용하기 위해 작성
+    // 작성자: 팀원 B // Player Level State 값을 변경해 적용하기 위해 작성
     private void HandleLevelStateChanged()
     {
         PlayerData playerData = LoadPlayerData(_playerId);

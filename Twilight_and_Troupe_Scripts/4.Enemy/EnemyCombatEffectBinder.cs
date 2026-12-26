@@ -144,7 +144,7 @@ public class EnemyCombatEffectBinder : CombatEffectBinder
             EnemyAttackKind.Heavy => CombatEffectTrigger.HeavyAttack,
             EnemyAttackKind.Special1 => CombatEffectTrigger.SpecialAttack1,
             EnemyAttackKind.Special2 => CombatEffectTrigger.SpecialAttack2,
-            // 수정자: 상후 [ToTrigger 매핑에 / Special3이 추가됐는데 기본값(LightAttack)으로 떨어져 약공 이펙트가 재생돼서 / Special3 매핑 추가]
+            // 수정자: 팀원 A [ToTrigger 매핑에 / Special3이 추가됐는데 기본값(LightAttack)으로 떨어져 약공 이펙트가 재생돼서 / Special3 매핑 추가]
             EnemyAttackKind.Special3 => CombatEffectTrigger.SpecialAttack3,
             _ => CombatEffectTrigger.LightAttack,
         };

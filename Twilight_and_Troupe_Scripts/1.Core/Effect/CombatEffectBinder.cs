@@ -17,7 +17,7 @@ public enum CombatEffectTrigger
     HeavyAttack,
     SpecialAttack1,
     SpecialAttack2,
-    // 수정자: 상후 [CombatEffectTrigger에 / 적 특수기 슬롯이 하나 늘면서 / SpecialAttack3을 맨 뒤에 추가 - 직렬화 값이 정수라 중간 삽입은 기존 바인딩을 밀어냄]
+    // 수정자: 팀원 A [CombatEffectTrigger에 / 적 특수기 슬롯이 하나 늘면서 / SpecialAttack3을 맨 뒤에 추가 - 직렬화 값이 정수라 중간 삽입은 기존 바인딩을 밀어냄]
     SpecialAttack3,
     // 무기 스킬 / 캐릭터 고유 스킬 이펙트 연결용 - 위와 같은 이유로 맨 뒤에 추가.
     WeaponSkill,

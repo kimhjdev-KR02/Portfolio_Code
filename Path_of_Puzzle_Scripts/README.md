@@ -8,7 +8,7 @@
 **결과** · 3주 만에 완결된 모바일 빌드 (QA·밸런싱 포함)  
 **기술** · Unity 2021.3 / URP · C# · Newtonsoft JSON  
 
-원본 저장소 `workspace/Team_HexaPlay/Dev/Unity/Path_of_Puzzle` 에서 직접 작성한 C# 스크립트 **49개**를 폴더 구조 그대로 옮긴 것이다. 경로 기준은 `Assets/02.Script/` — 그 밖의 경로는 `Assets/` 기준.
+원본 저장소 `workspace/Team_HexaPlay/Dev/Unity/Path_of_Puzzle` 에서 본인이 작성을 맡은 C# 스크립트 **49개**를 폴더 구조 그대로 옮긴 것이다. 경로 기준은 `Assets/02.Script/` — 그 밖의 경로는 `Assets/` 기준.
 
 ## 맡아서 만든 것
 
