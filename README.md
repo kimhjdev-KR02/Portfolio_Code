@@ -16,7 +16,7 @@
 | 폴더 | 게임 | 장르 | 규모 · 기간 | 담당 | 파일 |
 |---|---|---|---|---|---|
 | [`Twilight_and_Troupe_Scripts`](Twilight_and_Troupe_Scripts/README.md) | Twilight & Troupe | 2인 코옵 소울라이크 | 4인 · 2026.07~10 | 전투 시스템 · 적 AI · 데이터 파이프라인 · 네트워크 동기화 | 93 |
-| [`Path_of_Puzzle_Scripts`](Path_of_Puzzle_Scripts/README.md) | Path of Puzzle | 룬 기반 로그라이크 턴제 RPG | 6인 · 3주 | 코어 게임 루프 (전투 · 턴 · 층 진행) | 49 |
+| [`Path_of_Puzzle_Scripts`](Path_of_Puzzle_Scripts/README.md) | Path of Puzzle | 룬 기반 로그라이크 턴제 RPG | 6인 · 3주 | 데이터 계층 · 층 진행 · 보상 · 룬 슬롯 | 49 |
 | [`Steal_Rogue_Scripts`](Steal_Rogue_Scripts/README.md) | Steal Rogue | 덱빌딩 로그라이크 턴제 RPG | 4인 · 기획~구글 플레이 출시 | 팀장 · 맵 시스템 · 세이브/로드 | 40 |
 | [`기록자의서재_Scripts`](기록자의서재_Scripts/README.md) | 기록자의 서재 | AI 활용 선택형 서사 (NHN NAN 2026 해커톤) | 3인 · 3주 | UI · 데이터 · AI 콘텐츠 파이프라인 | 4 |
 
@@ -35,7 +35,7 @@
 
 ### Path of Puzzle — 룬 기반 로그라이크 턴제 RPG
 
-- 6인 팀이 3주 안에 완성해야 하는 일정에서 **코어 게임 루프 전체**를 담당했다. 데이터 관리, 층 진행, 턴제 전투가 여기에 해당한다.
+- 6인 팀이 3주 안에 완성해야 하는 일정에서 **데이터 계층 · 층 진행 · 보상 · 룬 슬롯**을 담당했다. 전투 판정과 턴 진행은 팀원이 맡았다.
 
 ### Steal Rogue — 덱빌딩 로그라이크 턴제 RPG
 

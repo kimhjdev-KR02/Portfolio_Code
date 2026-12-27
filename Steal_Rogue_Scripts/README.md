@@ -25,7 +25,7 @@
 
 ### 출시에 필요한 것들
 
-`GPGSManager.cs`로 Google Play Games 로그인과 클라우드 세이브를 붙였고, `PlayTimeUpdate.cs`가 1초마다 플레이 시간을 누적해 저장한다.
+`GPGSManager.cs`로 Google Play Games 로그인을 연동했고, `PlayTimeUpdate.cs`가 1초마다 플레이 시간을 누적해 저장한다.
 
 ### 모바일 조작
 
@@ -60,7 +60,7 @@
 | `DoNotTuch.cs` | 이 오브젝트가 켜져 있는 동안 맵 카메라의 확대·축소를 잠근다. 팝업 위에서 핀치가 맵으로 새는 것을 막는다. |
 | `EnforcePopup.cs` | 카드 강화 팝업. 대상 카드를 띄우고 강화 확정을 받는다. |
 | `EventPopUp.cs` | 맵 이벤트 진행 팝업. JSON 이벤트 데이터를 읽어 텍스트를 단계별로 넘기고, 결과에 따라 보상 아이템을 지급한다. |
-| `GPGSManager.cs` | Google Play Games 로그인과 클라우드 세이브 연동. |
+| `GPGSManager.cs` | Google Play Games 로그인 연동. |
 | `GameMain.cs` | 인게임 진입점. 적·맵 데이터를 로드하고 클리어·실패 처리와 씬 전환을 맡는다. |
 | `HeadPlayerInfoSet.cs` | 상단 정보 바 표시 — 체력·기력·용기·골드. |
 | `HexTile.cs` | 헥사 타일 한 칸. 지역·타입 구분과 좌표(row·col·id)를 들고, 자기 위치 계산과 상태 갱신을 스스로 한다. |
